@@ -23,3 +23,9 @@ int main(int argc, char **argv)
     return 0;
 }
 ```
+
+### NOTE
+This library requires a terminal that supports ANSI escape codes. It may not work correctly on all platforms or terminal emulators.
+
+### NOTE 2
+The install script requires installing: [https://github.com/ryanmjacobs/c](this C runner). If you don't want to, remove the shabang line from the install script, and run in a standard C compiler.
