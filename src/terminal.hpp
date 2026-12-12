@@ -35,51 +35,51 @@
 
 namespace terminal {
 
-    double get_terminal_width(void){
+    inline double get_terminal_width(void){
         struct winsize w;
         ioctl(0, TIOCGWINSZ, &w);
         return (double)w.ws_col;
     }
 
-    double get_terminal_height(void){
+    inline double get_terminal_height(void){
         struct winsize w;
         ioctl(0, TIOCGWINSZ, &w);
         return (double)w.ws_row;
     }
 
-    void clear_terminal(void){
+    inline void clear_terminal(void){
         std::print("\033[H\033[J");
     }
 
-    void move_cursor_to_top(void){
+    inline void move_cursor_to_top(void){
         std::print("\033[H");
     }
 
-    void move_cursor_to_bottom(void){
+    inline void move_cursor_to_bottom(void){
         std::print("\033[{0};0H", (int)get_terminal_height());
     }
 
-    void move_cursor_to_position(int row, int col){
+    inline void move_cursor_to_position(int row, int col){
         std::print("\033[{0};{1}H", row, col);
     }
 
-    void hide_cursor(void){
+    inline void hide_cursor(void){
         std::print("\033[?25l");
     }
 
-    void show_cursor(void){
+    inline void show_cursor(void){
         std::print("\033[?25h");
     }
 
-    void move_cursor_to_column(int col){
+    inline void move_cursor_to_column(int col){
         std::print("\033[0;{0}H", col);
     }
 
-    void move_cursor_to_row(int row){
+    inline void move_cursor_to_row(int row){
         std::print("\033[{0};0H", row);
     }
 
-    void set_color(std::string color){
+    inline void set_color(std::string color){
         if(!color.empty()){
             if(color == TERMINAL_COLOR_RED){
                 std::print("\033[31m");
@@ -101,7 +101,7 @@ namespace terminal {
         }
     }
 
-    void set_background_color(std::string color){
+    inline void set_background_color(std::string color){
         if(!color.empty()){
             if(color == TERMINAL_COLOR_RED){
                 std::print("\033[41m");
@@ -123,7 +123,7 @@ namespace terminal {
         }
     }
 
-    void set_text_style(std::string style){
+    inline void set_text_style(std::string style){
         if(!style.empty()){
             if(style == TERMINAL_TEXT_BOLD){
                 std::print("\033[1m");
@@ -137,7 +137,7 @@ namespace terminal {
         }
     }
 
-    void reset_terminal(void){
+    inline void reset_terminal(void){
         clear_terminal();
         move_cursor_to_top();
         show_cursor();
@@ -147,7 +147,7 @@ namespace terminal {
         fflush(stdout); // Ensure all terminal changes are applied immediately
     }
 
-    static int terminal_read_key_byte(char *ch, int timeout){
+    inline static int terminal_read_key_byte(char *ch, int timeout){
         ssize_t count;
 
         if(timeout){
@@ -179,7 +179,7 @@ namespace terminal {
 
     /* Returns a character or TERMINAL_KEY_* string. Escape sequences wait up to
     50 ms for each following byte; unrecognized sequences are returned byte by byte. */
-    std::string detect_key(void){
+    inline std::string detect_key(void){
         struct termios oldt, newt;
         static char pending[2];
         static int pending_pos, pending_len;
