@@ -12,7 +12,7 @@
 #include <cstdlib>
 #include <termios.h>
 
-#define __TERMINAL_HPP_VERSION__ 1
+#define __TERMINAL_HPP_VERSION__ 2
 
 #define TERMINAL_COLOR_RED "red"
 #define TERMINAL_COLOR_GREEN "green"
