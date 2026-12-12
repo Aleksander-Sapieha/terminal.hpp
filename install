@@ -1,0 +1,11 @@
+#!/usr/local/bin/c
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char **argv)
+{
+    system("mkdir -p /usr/local/include/sourceguy");
+    system("sudo install -m 644 src/terminal.hpp /usr/local/include/sourceguy/terminal.hpp");
+    return 0;
+}
